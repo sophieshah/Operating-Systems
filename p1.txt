@@ -1,0 +1,53 @@
+.TH PROJECT 1 "February 28, 2025" "SOPHIA SHAH"
+.SH NAME
+PROJECT 1 \- System Calls
+.SH SYNOPSIS
+Implementing a system call in Reptilian with three static library functions to allow a system call invoked from a C API.
+.SH DESCRIPTION
+
+.PP
+/usr/rep/src/reptilian-kernel/kernel/sys.c
+.IP I figured out this was the file to change by watching the P1 instruction video
+
+.IP I changed the file by adding 3 SYSCALL_DEFINE functions that would return the log level, set the log level, and log a message.
+
+.IP These changes were necessary to change the system calls.
+
+.PP
+/usr/rep/src/reptilian-kernel/include/Linux/syscalls.h
+.IP I figured out this was the file to change also through the P1 instruction video.
+
+.IP I changed the file by adding asmlinkage commands to each of the new functions I set in the other files. I added one for get_proc_log_level, set_proc_log_level, and proc_log_message.
+
+.IP These changes were necessary to link the new changes I made to the system calls and allow them to be changed by the three functions.
+
+.PP
+/usr/rep/src/reptilian-kernel/arch/x86/entry/sys
+calls/syscall_64.tbl
+
+.IP I figured out this was the file to change also through the P1 instruction video.
+
+.IP I changed the file by adding get_proc_log_level, set_proc_log_level, and proc_log_message to the list of system call commands.
+
+.IP These changes were necessary to define the new changes I made to the system calls and allow them to be changed by the three functions.
+
+.PP grep -r "search term"
+.IP I found this command by the practice we did in Exercise 1. It allowed me to search for instances of certain commands if I ever got lost inside the wrong directory.
+
+.SH TESTING
+1. Use the steps on the P0 specifications to create a patch file.
+2. Use sftp to transfer the new p1.diff file to a local location.
+3. Reset the kernel to its original state.
+4. Run git apply p1.diff and  make && sudo make install && sudo make modules_install to apply the patch.
+5. Reboot the VM to display the changes.
+6. Compile the process_log files and testing files.
+7. Run the testing files from the P1 Specifications on my process_log folder.
+
+.SH BUGS
+There are currently no known bugs in this project.
+
+.SH LINK
+https://youtu.be/sZ0zhSsZjH0
+
+.SH AUTHOR
+Sophia Shah

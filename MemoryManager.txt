@@ -1,0 +1,86 @@
+.TH PROJECT 2 "March 28, 2025" "SOPHIA SHAH"
+.SH NAME
+PROJECT 2 \- Memory Management & Layering
+.SH SYNOPSIS
+Implementing a memory manager in C++ that initializes, tracks, allocates, and deallocates sections of memory.
+.SH DESCRIPTION
+
+.PP
+.IP The MemoryManager class tracks memory using a linked list of Hole objects. Each Hole contains: the index of the hole's address, a length of the hole, a Boolean that shows if the region is free or allocated, and a pointer to the next hole in the list.
+
+.IP The MemoryManager class uses POSIX system call sbrk() to allocate and deallocate memory blocks. sbrk() is used in the initialize() and shutdown() functions to allocate and free the memory block. It is needed to manage the physical memory region by adjusting the program's data segment size. This allows dynamic memory allocation and deallocation without using malloc().
+
+.PP
+MemoryManager::MemoryManager(unsigned wordSize, std::function<int(int, void*)> allocator)
+.IP This sets the word size and custom allocator function, and also initializes the memory block pointer to null.
+
+.PP
+MemoryManager::~MemoryManager()
+.IP This calls the shutdown function to deallocate any memory used and freeing the resources.
+
+.PP
+MemoryManager::initialize(size_t sizeInWords)
+.IP This initializes the memory block with the specified size and sets up a first memory hole that represents the entire free memory block. 
+
+.PP
+MemoryManager::shutdown()
+.IP This deallocates the memory block and cleans up the linked list of memory holes.
+
+.PP
+MemoryManager::allocate(size_t sizeInBytes)
+.IP This finds a hole using the allocator function, updates the hole list, and returns a pointer to the allocated memory. 
+
+.PP
+MemoryManager::free(void *address)
+.IP This frees the memory block at the address, marks it as a hole, and merges adjacent free holes to reduce fragmentation.
+
+.PP
+MemoryManager::setAllocator(std::function<int(int, void*)> allocator)
+.IP This sets the allocator function to the one specified in the parameter.
+
+.PP
+MemoryManager::dumpMemoryMap(char *filename)
+.IP This writes the list of holes in the system to a file by getting the list of holes with getList() and uses standard POSIX calls ofstream and write() to write the holes' list in the specified format.
+
+.PP
+MemoryManager::getList()
+.IP This returns a list of available holes in memory, represented by a dynamically allocated array. Each hole is described by its starting address and length.
+
+.PP
+MemoryManager::getBitmap()
+.IP This returns a bitmap representation of the memory, where each bit indicates if memory is free (0) or allocated (1). It iterates through the holes to build the bitmap, converts the bitmap from bits to bytes, and reverses the order of bits in each byte to conform to the expected byte order.
+
+.PP
+MemoryManager::getWordSize()
+.IP This returns the word size (number of bytes per memory unit). 
+
+.PP
+MemoryManager::getMemoryStart()
+.IP This returns the starting address of the memory block, (base address of  allocated memory).
+
+.PP
+MemoryManager::getMemoryLimit()
+.IP This returns the total size of the allocated memory block in bytes.
+
+.PP
+bestFit(int sizeInWords, void *list)
+.IP This searches for the smallest hole that can accommodate the requested size and returns its index.
+
+.PP
+worstFit(int sizeInWords, void *list)
+.IP This searches for the largest hole that can accommodate the requested size and returns its index.
+
+
+.SH TESTING
+1. Follow the steps on the P2 specification to unwrap the .tgz file.
+2. Follow the command on the P2 specification to link against the testing library.
+3. Link valgrind with the testing library to check for memory leaks or errors.
+
+.SH BUGS
+There are currently no known bugs or memory leaks in this project.
+
+.SH LINK
+https://youtu.be/W5_LjNy0XHs
+
+.SH AUTHOR
+Sophia Shah

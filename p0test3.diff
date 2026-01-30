@@ -1,0 +1,18 @@
+diff --git a/init/main.c b/init/main.c
+index 02f6b6bd6a17..3c6931c82cc7 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -1,4 +1,4 @@
+-/*
++w/*
+  *  linux/init/main.c
+  *
+  *  Copyright (C) 1991, 1992  Linus Torvalds
+@@ -1110,6 +1110,7 @@ static int __ref kernel_init(void *unused)
+ 	numa_default_policy();
+ 
+ 	rcu_end_inkernel_boot();
++	pr_exr("##### Sophia Shah (UFID:6060-2192) I love fortnite #####");
+ 
+ 	if (ramdisk_execute_command) {
+ 		ret = run_init_process(ramdisk_execute_command);

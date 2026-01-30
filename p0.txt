@@ -1,0 +1,42 @@
+.TH PROJECT 0 "JANUARY 31, 2025" "SOPHIA SHAH"
+.SH NAME
+PROJECT 0 \- My First Kernel Mod
+.SH SYNOPSIS
+Adding a custom kernel boot log message to Reptilian.
+.SH DESCRIPTION
+
+.PP
+/usr/rep/src/reptilian-kernel/init/main.c
+.IP I figured out this was the file to change because I was able to search for the specific command given in the P0 specifications using the grep -r command.
+
+.IP I changed the file by adding a line above the given command with pr_err.
+.IP These changes were necessary to add the new boot log message to my Reptilian kernel.
+
+.PP
+/mnt/sysroot/grub
+.IP I figured out this was the file to change because I was also able to search for the given command from the project specifications using grep -r.
+
+.IP I changed the file by adding my name in parentheses at the beginning of the file. That was the only place wiht a blank area for me to add, so I figured out it was the right area to change.
+
+.IP These changes were necessary because it allowed my message to display on the grub menu.
+.PP grep -r "search term"
+.IP I found this command by the practice we did in Exercise 1. It allowed me to familiarize myself with new command line options.
+
+.IP This command allows me to search for a specific term within all files in the specified directory.
+.IP I decided to use this command because it was the fastest way I knew how to find the rcu_end_inkernel_boot() command specified in the instructions.
+
+.SH TESTING
+1. Use the steps on the P0 specifications to create a patch file.
+2. Use sftp to transfer the new p0.diff file to a local location.
+3. Reset the kernel to its original state.
+4. Run git apply p0.diff and  make && sudo make install && sudo make modules_install to apply the patch.
+5. Reboot the VM to display the changes.
+
+.SH BUGS
+There are currently no known bugs in this project.
+
+.SH LINK
+https://youtu.be/QrGf5nuC0o4
+
+.SH AUTHOR
+Sophia Shah

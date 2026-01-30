@@ -1,0 +1,131 @@
+.TH P3 "April 23, 2025" "SOPHIA SHAH"
+.SH NAME
+PROJECT 3 \- File Systems
+.SH SYNOPSIS
+Implementing a userspace filesystem daemon using FUSE to read and write data in WAD format.
+
+.SH FILES
+.TP
+.B ./libWad/Wad.cpp
+WAD file manipulation library.
+.TP
+.B ./libWad/Wad.h
+WAD file manipulation library.
+.TP
+.B ./wadfs/wadfs.cpp
+FUSE daemon for mounting WAD files using libWad.
+
+.SH DESCRIPTION of WAD Functions
+
+.PP
+WadNode::WadNode()
+.IP This class is a node within the WAD directory. Each node can be a file or directory and stores byte offset, size, name, if it is a directory, and a list of child nodes.
+
+
+.PP
+Wad::Wad()
+.IP This constructor parses the WAD file, builds the pathMap, and builds the tree of Wad nodes.
+
+.PP
+Wad::~Wad()
+.IP This destructor closes the file and deletes the root node.
+
+.PP
+Wad::loadWad()
+.IP This initializes a Wad instance and parses the WAD file.
+
+.PP
+Wad::getMagic()
+.IP This returns the value of magic.
+
+.PP
+Wad::isContent()
+.IP This checks if the path maps to a file/leaf node.
+
+.PP
+Wad::isDirectory()
+.IP This checks if the path has the same structure as a map or directory node.
+
+.PP
+Wad::getSize()
+.IP This returns the number of bytes in the file's data.
+
+.PP
+Wad::getContents()
+.IP This reads data from the WAD file at the given offset and copies as man bytes as available.
+
+.PP
+Wad::getDirectory()
+.IP This fills a vector with names of child nodes for a directory.
+
+.PP
+Wad::createDirectory()
+.IP This creates a namespace structure to represent a directory.
+
+.PP
+Wad::createFile()
+.IP This adds a file to the list of the parent directory.
+
+.PP
+Wad::writeToFile()
+.IP This writes data to a file, adjusts WAD's data descriptors, and returns the number of bytes copied from buffer.
+
+.PP
+Wad::buildTree()
+.IP This parses the descriptor section of the WAD file and creates a node tree.
+
+.PP
+Wad::addToTree()
+.IP This recursively adds branches to the tree based on the directory type.
+
+.PP
+Wad::buildMap()
+.IP This traverses the node tree and build a map of all paths.
+
+.PP
+Wad::fixPath()
+.IP This removes trailing slashes or nulls for better path handling.
+
+
+.SH FUSE DAEMON (wadfs)
+
+.PP
+wadfs_getattr()
+.IP This checks the WAD tree for if a node exists and fills stat data for directories/files.
+
+.PP
+wadfs_mknod()
+.IP This creates a new file node in the WAD file using Wad::createFile().
+
+.PP
+wadfs_mkdir()
+.IP This creates a new directory node in the WAD file using Wad::createDirectory().
+
+.PP
+wadfs_read()
+.IP This uses Wad::getContents() for reading file contents.
+
+.PP
+wadfs_write()
+.IP This writes to a file using Wad::writeToFile().
+
+.PP
+wadfs_readdir()
+.IP This lists the children using Wad::getDirectory() and FUSE's filler function.
+
+
+.SH TESTING
+1. Follow the steps on the P3 specification to unwrap the .tgz file and link against the testing library.
+2. Follow the steps on P3 specification to create the mount directory.
+3. Make new directories and files and use the ls -al command to show its contents against the testing files.
+4. Practice reading and writing with these files to test the Daemon.
+
+
+.SH BUGS
+There are currently no known bugs or memory leaks in this project.
+
+.SH LINK
+https://youtu.be/PV6cOEF-YV4
+
+.SH AUTHOR
+Sophia Shah

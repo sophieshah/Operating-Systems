@@ -1,0 +1,30 @@
+.TH EXERCISE1 "January 31, 2025"
+.SH NAME
+Exercise 1 \- Command Line
+.SH SYNOPSIS
+This exercise used the command line to create and edit files in order to practice packing files and generating proper documentation.
+.SH DESCRIPTION
+.B /usr/rep/src/reptilian-kernel
+.PP
+I found this directory because it was the same directory I cloned the reptilian kernel in Ex0.
+.PP
+.B grep -rl "android_dev" /usr/rep/src/reptilian-kernel
+.PP
+Finding all files that contain "android_dev" in /usr/rep/src/reptilian-kernel.
+.PP
+.B grep -rl "android_dev" /usr/rep/src/reptilian-kernel > output.txt
+.PP
+Writing the output of the previous command to the file output.txt.
+.SH TESTING
+To test the changes, I ran the command
+.B ls
+to see all files in the directory so I wouldn't get confused on file location.
+.PP
+I also ran the command
+.B cat
+in order to see what had been written to the output files.
+.SH BUGS
+I was originally getting errors with the IP address when trying to connect to the VM.
+Once that was solved, I had no outstanding errors in Ex1.
+.SH AUTHOR
+Sophia Shah
